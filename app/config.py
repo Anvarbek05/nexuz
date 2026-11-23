@@ -6,7 +6,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
 
 APP_NAME = "Nexuz"
-APP_VERSION = "0.7.0"
+APP_VERSION = "0.8.0"
 
 # Public address of the site. Used in canonical links, sitemap.xml and social previews.
 # When you buy a domain, set the SITE_URL environment variable on Render.
@@ -92,3 +92,28 @@ LEGAL_UPDATED = {"uz": "14-noyabr 2026", "ru": "14 ноября 2026", "en": "14
 # Uzbek converter: reading text out of an uploaded file
 UZBEK_FILE_MAX_PAGES = 100        # PDF pages we read
 UZBEK_FILE_MAX_CHARS = 200_000    # characters we convert
+
+
+# ---------------------------------------------------------------- Step 7: email, analytics, load
+# Email is sent with Resend (https://resend.com). Without RESEND_API_KEY everything works as before:
+# nobody has to confirm an email and the "forgot password" page says that email is not set up.
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
+# Until you verify your own domain in Resend, use the test sender below (it can only write to your own address).
+EMAIL_FROM = os.getenv("EMAIL_FROM", "Nexuz <onboarding@resend.dev>")
+VERIFY_HOURS = 48          # how long the "confirm your email" link works
+RESET_MINUTES = 60         # how long the "reset your password" link works
+
+
+def email_enabled() -> bool:
+    return bool(RESEND_API_KEY)
+
+
+# Analytics with PostHog (cookie-free, see static/js/analytics.js). Off until POSTHOG_KEY is set.
+# Use the key that starts with "phc_". POSTHOG_HOST is https://eu.i.posthog.com or https://us.i.posthog.com
+POSTHOG_KEY = os.getenv("POSTHOG_KEY", "")
+POSTHOG_HOST = os.getenv("POSTHOG_HOST", "https://eu.i.posthog.com").rstrip("/")
+POSTHOG_ASSETS_HOST = POSTHOG_HOST.replace(".i.posthog.com", "-assets.i.posthog.com")
+
+# How many PDF requests may be processed at the same moment. Render free has 512 MB of memory,
+# and every request holds its whole file in memory. More requests get a friendly "busy" answer (HTTP 503).
+MAX_BUSY = int(os.getenv("MAX_BUSY", "3") or 3)

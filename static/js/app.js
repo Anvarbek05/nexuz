@@ -20,6 +20,12 @@
     return ui.err_generic;
   }
 
+  // Anonymous usage counting (PostHog, only when the site owner switched it on). We send the NAME of the tool only,
+  // never a file name, a file or a text.
+  const track = (name, props = {}) => {
+    try { if (window.posthog && window.posthog.__loaded) window.posthog.capture(name, props); } catch (_) {}
+  };
+
   function showStatus(msg, isError = false) {
     const el = $("#status");
     if (!el) return;
@@ -214,6 +220,7 @@
         const res = await api(tool.endpoint, { method: "POST", body });
         if (!res.ok) throw new Error(await errorText(res));   // short explanation from the server, in our language
         showResult(await res.blob(), outputName(), originalSize);
+        track("tool_done", { tool: tool.id });
         setStatus("");
       } catch (err) {
         setStatus(err.message, true);
@@ -304,6 +311,7 @@
         $("#uz-out").value = fileTexts[$("#uz-target").value];
         $("#uz-detected").textContent = t("uz_detected", { script: ui.uz_scripts[data.source] });
         status(t("uz_file_done", { chars: data.chars, name: file.name }));
+        track("tool_done", { tool: "uzbek", via: "file" });
         try {
           const me = await (await api("/api/me")).json();
           renderQuota(me.quota);
@@ -358,6 +366,7 @@
           body: JSON.stringify({ email: $("#f-email").value, password: $("#f-password").value }),
         });
         if (!res.ok) throw new Error(await errorText(res));
+        if (mode === "register") track("signup");
         location.href = "/" + N.lang + "/" + (mode === "register" ? "account" : "");
       } catch (err) {
         showStatus(err instanceof TypeError ? ui.acc_network : err.message, true);
@@ -366,8 +375,68 @@
     });
   }
 
+  // ---------------- forgot password / choose a new password / confirm email ----------------
+  // The email link looks like /uz/reset-password?token=...  We read the token, then remove it from the address bar.
+  function takeToken() {
+    const token = new URLSearchParams(location.search).get("token") || "";
+    if (token) history.replaceState(null, "", location.pathname);
+    return token;
+  }
+
+  async function postJson(url, data) {
+    const res = await api(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    if (!res.ok) throw new Error(await errorText(res));
+    return res;
+  }
+
+  function initFlowForm(send, doneText, after) {
+    const form = $("#auth-form");
+    const button = $("#auth-submit");
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      button.disabled = true;
+      showStatus(ui.acc_working);
+      try {
+        await send();
+        showStatus(doneText);
+        if (after) after();
+      } catch (err) {
+        showStatus(err instanceof TypeError ? ui.acc_network : err.message, true);
+        button.disabled = false;
+      }
+    });
+  }
+
+  function initForgot() {
+    initFlowForm(() => postJson("/api/auth/forgot", { email: $("#f-email").value }), ui.acc_forgot_sent);
+  }
+
+  function initReset() {
+    const token = takeToken();
+    initFlowForm(() => postJson("/api/auth/reset", { token, password: $("#f-password").value }), ui.acc_reset_done,
+      () => setTimeout(() => { location.href = "/" + N.lang + "/login"; }, 2000));
+  }
+
+  async function initVerify() {
+    const token = takeToken();
+    showStatus(ui.acc_working);
+    try {
+      await postJson("/api/auth/verify", { token });
+      showStatus(ui.acc_verify_done);
+      $("#verify-go").hidden = false;
+    } catch (err) {
+      showStatus(err instanceof TypeError ? ui.acc_network : err.message, true);
+    }
+  }
+
   // ---------------- account page: sign out, delete ----------------
   function initAccount() {
+    const resend = $("#resend");
+    if (resend) resend.addEventListener("click", async () => {
+      resend.disabled = true;
+      try { await postJson("/api/auth/resend", {}); showStatus(ui.acc_resend_sent); }
+      catch (err) { showStatus(err instanceof TypeError ? ui.acc_network : err.message, true); resend.disabled = false; }
+    });
     $("#logout").addEventListener("click", async () => {
       try { await api("/api/auth/logout", { method: "POST" }); } catch (_) {}
       location.href = "/" + N.lang + "/";
@@ -434,7 +503,8 @@
 
   const pages = {
     home: initHome, tool: () => initTool(N.tool), uzbek: initUzbek,
-    login: initAuth, register: initAuth, account: initAccount, pricing: initPricing,
+    login: initAuth, register: initAuth, forgot: initForgot, reset: initReset, verify: initVerify,
+    account: initAccount, pricing: initPricing,
   };
   if (pages[N.page]) pages[N.page]();
 })();

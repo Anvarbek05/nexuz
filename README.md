@@ -2,7 +2,7 @@
 
 Free online PDF tools. Python (FastAPI + PyMuPDF) backend, plain HTML/CSS/JS frontend. Files are processed in memory and never stored.
 
-**Version 0.6.0** | Live: https://nexuz-vtcb.onrender.com
+**Version 0.8.0** | Live: https://nexuz-vtcb.onrender.com
 
 ## Languages and addresses
 Three interface languages: Uzbek (`/uz/`), Russian (`/ru/`), English (`/en/`). `/` redirects by the browser language.
@@ -23,8 +23,8 @@ Each page has its own title, description, canonical link, hreflang links and str
 | Unlock PDF | `unlock-pdf` | `POST /api/unlock` | `password` (you must know it) |
 | Uzbek alphabet converter | `uzbek-alphabet-converter` | `POST /api/uzbek/convert` | JSON `{text, target}`; target `cyrillic`, `latin` or `latin_new`; source is auto-detected |
 
-Limits depend on the plan (set in `PLANS` in `app/config.py`): guest 5 operations/day and 10 MB (counted by IP address),
-free account 25/day and 25 MB, Premium no daily limit and 50 MB. A day ends at midnight in Tashkent.
+Limits depend on the plan (set in `PLANS` in `app/config.py`): guest 1 operation/day and 10 MB (counted by IP address),
+free account 5/day and 25 MB, Premium no daily limit and 50 MB. A day ends at midnight in Tashkent.
 First visit after idle can take up to a minute (Render free).
 
 ## Run locally (Windows PowerShell)

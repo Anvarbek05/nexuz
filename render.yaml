@@ -23,6 +23,19 @@ services:
         sync: false
       - key: GOOGLE_SITE_VERIFICATION
         sync: false
+      # Step 7. Email (confirm email, forgot password) with Resend. Leave empty to keep email switched off.
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      # Step 7. Cookie-free analytics with PostHog. Leave empty to keep it switched off.
+      - key: POSTHOG_KEY
+        sync: false
+      - key: POSTHOG_HOST
+        value: https://eu.i.posthog.com
+      # How many PDF requests may work at the same moment (Render free has 512 MB of memory).
+      - key: MAX_BUSY
+        value: "3"
       # Payments (leave empty until you have a contract with Click or Payme; see HOW_TO_UPDATE.md, part 6).
       - key: PREMIUM_PRICE_SUM
         value: "29000"

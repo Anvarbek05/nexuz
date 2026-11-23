@@ -7,8 +7,9 @@ from fastapi.templating import Jinja2Templates
 
 from app.config import (APP_NAME, PREMIUM_DAYS, PREMIUM_PRICE_SUM, payment_providers, APP_VERSION, BASE_DIR, CONTACT_EMAIL, DEFAULT_LANG, GOOGLE_SITE_VERIFICATION,
                         LANG_LABELS, LANG_LOCALES, LANGS, LEGAL_UPDATED, PLANS, SITE_URL, STATIC_DIR)
+from app import config
 from app.i18n import get_locale
-from app.services import limits
+from app.services import accounts, limits
 from app.tools import GROUPS, TOOLS, TOOLS_BY_ID, TOOLS_BY_SLUG, icon_svg
 from app.web import client_ip, current_user
 
@@ -80,6 +81,9 @@ def render(request: Request, template: str, lang: str, slug: str, title: str, de
     context = {
         "user": user, "noindex": noindex, "google_verification": GOOGLE_SITE_VERIFICATION,
         "contact_email": CONTACT_EMAIL,
+        "forgot_url": path_for(lang, "forgot-password"),
+        "csp_nonce": getattr(request.state, "csp_nonce", ""),
+        "posthog": {"key": config.POSTHOG_KEY, "host": config.POSTHOG_HOST} if config.POSTHOG_KEY else None,
         **{f"{name}_url": path_for(lang, name) for name in ("login", "register", "account", "pricing", "privacy", "terms")},
         "lang": lang, "ui": loc["ui"], "version": APP_VERSION, "site_name": APP_NAME,
         "title": title, "description": description,
@@ -144,6 +148,23 @@ def auth_page(request: Request, lang: str):
                   webpage_jsonld(lang, mode, title, desc), {"page": mode, "ui": ui}, noindex=True, mode=mode)
 
 
+FLOW_PAGES = {"forgot-password": "forgot", "reset-password": "reset", "verify-email": "verify"}
+
+
+@router.get("/{lang}/forgot-password")
+@router.get("/{lang}/reset-password")
+@router.get("/{lang}/verify-email")
+def flow_page(request: Request, lang: str):
+    """Pages opened from the login page or from an email link. The secret token stays in the browser:
+    the JavaScript reads it from the address, removes it from the address bar and sends it to the API."""
+    slug = request.url.path.rstrip("/").split("/")[-1]
+    mode = FLOW_PAGES[slug]
+    ui = check_lang(lang)["ui"]
+    title, desc = ui[f"acc_{mode}_title"], ui[f"acc_{mode}_desc"]
+    return render(request, "auth.html", lang, slug, f"{title} | {APP_NAME}", desc,
+                  webpage_jsonld(lang, slug, title, desc), {"page": mode, "ui": ui}, noindex=True, mode=mode)
+
+
 @router.get("/{lang}/account")
 def account_page(request: Request, lang: str):
     loc = check_lang(lang)
@@ -156,6 +177,7 @@ def account_page(request: Request, lang: str):
     return render(request, "account.html", lang, "account", f"{title} | {APP_NAME}", ui["acc_desc"],
                   webpage_jsonld(lang, "account", title, ui["acc_desc"]), {"page": "account", "ui": ui},
                   noindex=True, user=user, summary=summary,
+                  unverified=config.email_enabled() and not accounts.is_verified(user),
                   premium_until=user["premium_until"][:10] if summary["plan"] == "premium" else "")
 
 

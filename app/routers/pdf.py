@@ -1,14 +1,14 @@
 """Web routes for PDF tools. They check the visitor's limits, receive files, call a service, send the result back."""
 import io
 
-from fastapi import APIRouter, File, Form, Request, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import StreamingResponse
 
 from app.errors import ApiError
 from app.services import limits, pdf_tools
 from app.web import client_ip, current_user
 
-router = APIRouter(prefix="/api", tags=["pdf"])
+router = APIRouter(prefix="/api", tags=["pdf"], dependencies=[Depends(limits.busy_slot)])
 
 
 def begin(request: Request) -> limits.Ticket:

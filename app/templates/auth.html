@@ -4,26 +4,38 @@
   <h1>{{ ui["acc_" ~ mode ~ "_title"] }}</h1>
   <p class="tool__desc">{{ ui["acc_" ~ mode ~ "_desc"] }}</p>
 
+  {% if mode == "verify" %}
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <p><a class="btn btn--primary" id="verify-go" href="{{ account_url }}" hidden>{{ ui.acc_verify_go }}</a></p>
+  {% else %}
   <form class="form" id="auth-form" data-mode="{{ mode }}" novalidate>
+    {% if mode != "reset" %}
     <div class="option">
       <label for="f-email">{{ ui.acc_email }}</label>
       <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required>
     </div>
+    {% endif %}
+    {% if mode != "forgot" %}
     <div class="option">
-      <label for="f-password">{{ ui.acc_password }}</label>
+      <label for="f-password">{{ ui.acc_new_password if mode == "reset" else ui.acc_password }}</label>
       <input id="f-password" name="password" type="password" maxlength="128" required
-             autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}">
-      {% if mode == "register" %}<p class="help">{{ ui.acc_password_help }}</p>{% endif %}
+             autocomplete="{{ 'new-password' if mode in ('register', 'reset') else 'current-password' }}">
+      {% if mode in ("register", "reset") %}<p class="help">{{ ui.acc_password_help }}</p>{% endif %}
     </div>
+    {% endif %}
     <button class="btn btn--primary btn--block" type="submit" id="auth-submit">{{ ui["acc_" ~ mode ~ "_button"] }}</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
   </form>
+  {% endif %}
 
   {% if mode == "register" %}
   <p class="help">{{ ui.acc_agree }} <a href="{{ terms_url }}">{{ ui.nav_terms }}</a> · <a href="{{ privacy_url }}">{{ ui.nav_privacy }}</a></p>
   <p class="switch">{{ ui.acc_have_account }} <a href="{{ login_url }}">{{ ui.acc_login_title }}</a></p>
-  {% else %}
+  {% elif mode == "login" %}
+  <p class="switch"><a href="{{ forgot_url }}">{{ ui.acc_forgot_link }}</a></p>
   <p class="switch">{{ ui.acc_no_account }} <a href="{{ register_url }}">{{ ui.acc_register_title }}</a></p>
+  {% elif mode in ("forgot", "reset") %}
+  <p class="switch"><a href="{{ login_url }}">{{ ui.acc_back_login }}</a></p>
   {% endif %}
 </section>
 {% endblock %}

@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b7a75">
-  <script>
+  <script nonce="{{ csp_nonce }}">
     /* Set the theme before the page is painted, so there is no white flash in dark mode. */
     (function () {
       try {
@@ -82,7 +82,9 @@
     </div>
   </footer>
 
-  <script>window.NEXUZ = {{ client|safe }};</script>
+  <script nonce="{{ csp_nonce }}">window.NEXUZ = {{ client|safe }};</script>
   <script src="/static/js/app.js?v={{ version }}" defer></script>
+  {% if posthog %}<script src="/static/js/analytics.js?v={{ version }}" data-key="{{ posthog.key }}" data-host="{{ posthog.host }}" defer></script>
+  {% endif %}
 </body>
 </html>

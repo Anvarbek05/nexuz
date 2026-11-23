@@ -9,6 +9,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import APP_NAME, APP_VERSION, STATIC_DIR
 from app.errors import ApiError, pick_language, translate
+from app import security
 from app.routers import admin, auth, pages, payments, pdf, uzbek
 from app.services.pdf_tools import PdfToolError
 
@@ -47,6 +48,9 @@ async def same_site_only(request: Request, call_next):
         if origin and urlparse(origin).netloc != request.headers.get("host", ""):
             return error_response(request, 403, "forbidden", {})
     return await call_next(request)
+
+
+security.install(app)      # added after same_site_only, so it wraps it: even its 403 answers get the safety headers
 
 
 @app.get("/health")

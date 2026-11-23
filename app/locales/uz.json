@@ -131,7 +131,25 @@
   "uz_file_reading": "Fayl oʻqilmoqda…",
   "uz_file_done": "Tayyor: “{name}” faylidan {chars} belgi.",
   "theme_to_dark": "Qorongʻi mavzuga oʻtish",
-  "theme_to_light": "Yorugʻ mavzuga oʻtish"
+  "theme_to_light": "Yorugʻ mavzuga oʻtish",
+  "acc_forgot_link": "Parolni unutdingizmi?",
+  "acc_forgot_title": "Parolni tiklash",
+  "acc_forgot_desc": "Elektron pochtangizni kiriting. Akkaunt mavjud boʻlsa, yangi parol tanlash uchun havola yuboramiz.",
+  "acc_forgot_button": "Havolani yuborish",
+  "acc_forgot_sent": "Bu pochta bilan akkaunt mavjud boʻlsa, havola yubordik. Kiruvchi xatlar va spam papkasini tekshiring.",
+  "acc_reset_title": "Yangi parol tanlang",
+  "acc_reset_desc": "Akkauntingiz uchun yangi parol kiriting.",
+  "acc_reset_button": "Parolni saqlash",
+  "acc_reset_done": "Parolingiz oʻzgartirildi. Endi kirishingiz mumkin.",
+  "acc_new_password": "Yangi parol",
+  "acc_back_login": "Kirish sahifasiga qaytish",
+  "acc_verify_title": "Pochta tasdiqlanmoqda",
+  "acc_verify_desc": "Bir lahza kuting.",
+  "acc_verify_done": "Pochtangiz tasdiqlandi. Rahmat!",
+  "acc_verify_go": "Akkauntimga oʻtish",
+  "acc_unverified": "Pochtangiz hali tasdiqlanmagan. Biz yuborgan havolani oching (spam papkasini ham tekshiring).",
+  "acc_resend": "Havolani qayta yuborish",
+  "acc_resend_sent": "Havola yuborildi. Pochtangizni tekshiring."
  },
  "tools": {
   "merge": {
@@ -363,7 +381,11 @@
   "accounts_unavailable": "Akkaunt ochish hozircha mavjud emas. Keyinroq qayta urinib koʻring.",
   "uz_file_type": "PDF yoki TXT fayl yuklang.",
   "pdf_no_text": "{name} faylida oʻqiladigan matn yoʻq. Bu skaner qilingan PDF (faqat rasmlar) kabi koʻrinadi. Skaner qilingan PDF hozircha qoʻllanmaydi.",
-  "uz_text_too_long": "Faylda matn juda koʻp. Chegara — {max} belgi."
+  "uz_text_too_long": "Faylda matn juda koʻp. Chegara — {max} belgi.",
+  "email_unavailable": "Xat yuborish hali sozlanmagan. Birozdan soʻng qayta urinib koʻring.",
+  "token_invalid": "Havola notoʻgʻri yoki muddati tugagan. Iltimos, yangisini soʻrang.",
+  "server_busy": "Server hozir band. Bir daqiqadan soʻng qayta urinib koʻring.",
+  "email_not_verified": "Avval pochtangizni tasdiqlang. Havolani yubordik; uni akkaunt sahifasida qayta yuborishingiz mumkin."
  },
  "pricing": {
   "title": "Tariflar va cheklovlar",
@@ -435,7 +457,7 @@
     {
      "h": "Akkaunt maʼlumotlari",
      "p": [
-      "Akkaunt ochsangiz, elektron pochta manzilingiz, parolingizning bir tomonlama xeshi (parolni oʻqiy olmaymiz), roʻyxatdan oʻtgan sana, tarifingiz va qurilmalaringizdagi kirish seanslari saqlanadi."
+      "Akkaunt ochsangiz, elektron pochta manzilingiz, parolingizning bir tomonlama xeshi (parolni oʻqiy olmaymiz), roʻyxatdan oʻtgan sana, tarifingiz va qurilmalaringizdagi kirish seanslari saqlanadi. Biz sizga faqat pochtani tasdiqlash va parolni tiklash uchun xat yuboramiz (Resend xizmati orqali)."
      ]
     },
     {
@@ -447,7 +469,7 @@
     {
      "h": "Cookie va shriftlar",
      "p": [
-      "Nexuz faqat tizimga kirganingizdan keyin nexuz_session nomli bitta cookie oʻrnatadi. U sizni tizimda saqlab turadi, reklama yoki kuzatuv uchun ishlatilmaydi. Tahlil yoki reklama cookie-laridan foydalanmaymiz.",
+      "Nexuz faqat tizimga kirganingizdan keyin nexuz_session nomli bitta cookie qoʻyadi. U sizni tizimda saqlaydi va reklama yoki kuzatuv uchun ishlatilmaydi. Analitika yoqilgan boʻlsa, u cookie-fayllarsiz ishlaydi (PostHog): sahifa koʻrishlar va qaysi asbob ishlatilganini sanaydi, fayllaringiz yoki matnlaringizni hech qachon emas. Reklama cookie-fayllaridan foydalanmaymiz.",
       "Sahifalar Google Fonts shriftlarini yuklaydi, shuning uchun brauzeringiz Google serverlariga murojaat qiladi va ular IP-manzilingizni oladi.",
       "Brauzeringiz yorugʻ yoki qorongʻi mavzu tanlovingizni qurilmangizda ham eslab qoladi (local storage). U bizga yuborilmaydi."
      ]
@@ -538,5 +560,11 @@
    "terms_limits": "Kunlik cheklovlar va fayl hajmi tarifingizga bogʻliq va “Tariflar” sahifasida koʻrsatilgan. Biz ularni oʻzgartirishimiz mumkin. Premium — belgilangan kunlar uchun oldindan toʻlanadigan tarif; u Click yoki Payme orqali toʻlanadi. U avtomatik yangilanmaydi, narxi esa toʻlashdan oldin “Tariflar” sahifasida koʻrsatiladi. Karta raqamingizni biz koʻrmaymiz: toʻlovni toʻlov provayderi bajaradi. Toʻlovda muammo chiqsa, bizga elektron pochta orqali yozing: biz masalani koʻrib chiqamiz va kerak boʻlsa, pulni qaytaramiz.",
    "privacy_extra": "Premium sotib olsangiz, tarifingizni koʻrsatish va hisob-kitob uchun buyurtma yozuvini (summa, sana, toʻlov provayderi va toʻlov raqami) saqlaymiz. Karta raqamingizni olmaymiz. Buyurtma yozuvlari akkauntni oʻchirgandan keyin ham, elektron pochta manzilingizsiz, saqlanishi mumkin."
   }
+ },
+ "emails": {
+  "verify_subject": "Nexuz uchun pochtangizni tasdiqlang",
+  "verify_text": "Assalomu alaykum!\n\nPochta manzilingizni tasdiqlash uchun shu havolani oching:\n{link}\n\nHavola {hours} soat ishlaydi. Agar Nexuz akkaunti ochmagan boʻlsangiz, bu xatga eʼtibor bermang.",
+  "reset_subject": "Nexuz parolini tiklash",
+  "reset_text": "Assalomu alaykum!\n\nNexuz uchun yangi parol tanlash uchun shu havolani oching:\n{link}\n\nHavola {minutes} daqiqa ishlaydi va bir marta ishlatiladi. Agar siz soʻramagan boʻlsangiz, bu xatga eʼtibor bermang: parolingiz oʻzgarmaydi."
  }
 }

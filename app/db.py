@@ -17,7 +17,8 @@ SCHEMA = [
         email TEXT NOT NULL UNIQUE,
         password_hash TEXT NOT NULL,
         premium_until TEXT,
-        created_at TEXT NOT NULL
+        created_at TEXT NOT NULL,
+        email_verified INTEGER NOT NULL DEFAULT 1
     )""",
     """CREATE TABLE IF NOT EXISTS sessions (
         token_hash TEXT PRIMARY KEY,
@@ -49,6 +50,21 @@ SCHEMA = [
         cancel_time BIGINT NOT NULL DEFAULT 0
     )""",
     "CREATE INDEX IF NOT EXISTS orders_ptx ON orders (provider, ptx_id)",
+    # One-time links sent by email. Only a SHA-256 of the token is stored. purpose: "verify" or "reset".
+    """CREATE TABLE IF NOT EXISTS email_tokens (
+        token_hash TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        purpose TEXT NOT NULL,
+        expires_at TEXT NOT NULL
+    )""",
+    "CREATE INDEX IF NOT EXISTS email_tokens_user ON email_tokens (user_id, purpose)",
+]
+
+# Changes for databases that were created by an older version. Each one is tried once per start;
+# if the change is already there, the database says so and we just go on.
+MIGRATIONS = [
+    # Old accounts were never asked to confirm their email, so they count as confirmed (DEFAULT 1).
+    "ALTER TABLE users ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 1",
 ]
 
 _ready: set[str] = set()
@@ -105,6 +121,12 @@ def _ensure_schema() -> None:
             for statement in SCHEMA:
                 _run(conn, statement, ())
             conn.commit()
+            for statement in MIGRATIONS:
+                try:
+                    _run(conn, statement, ())
+                    conn.commit()
+                except Exception:      # already done
+                    conn.rollback()
         finally:
             conn.close()
         _ready.add(url)
@@ -144,5 +166,5 @@ def query_all(sql: str, params: tuple = ()) -> list[dict]:
 def reset_for_tests() -> None:
     """Empty every table (used by the tests only)."""
     _ensure_schema()
-    for table in ("sessions", "usage", "orders", "users"):
+    for table in ("sessions", "usage", "orders", "email_tokens", "users"):
         execute(f"DELETE FROM {table}")

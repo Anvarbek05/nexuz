@@ -9,6 +9,13 @@
     <div><dt>{{ ui.acc_max_file }}</dt><dd>{{ summary.max_mb }} {{ ui.mb }}</dd></div>
   </dl>
 
+  {% if unverified %}
+  <div class="notice" role="note">
+    <p>{{ ui.acc_unverified }}</p>
+    <button class="btn btn--ghost" type="button" id="resend">{{ ui.acc_resend }}</button>
+  </div>
+  {% endif %}
+
   {% if summary.plan == "free" %}<p><a href="{{ pricing_url }}">{{ ui.acc_see_premium }}</a></p>{% endif %}
 
   <button class="btn btn--ghost" type="button" id="logout">{{ ui.acc_logout }}</button>

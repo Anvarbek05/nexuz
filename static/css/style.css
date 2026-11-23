@@ -300,3 +300,7 @@ a.card:hover .card__icon { transform: rotate(-8deg) scale(1.08); }
 .uz-panes textarea[readonly] { box-shadow: inset 4px 0 0 var(--brand); }
 .btn--ghost { background: transparent; }
 .uz-upload { margin-top: 16px; }
+
+/* Notice box (for example: "confirm your email") */
+.notice { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--brand-tint); border-radius: 10px; }
+.notice p { margin: 0 0 10px; }

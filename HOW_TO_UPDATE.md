@@ -120,3 +120,40 @@ When you have a contract:
 4. Run all the provider's sandbox tests. Send me any error text and I fix it.
 5. The Terms and Privacy pages change by themselves when a provider is on (they start to talk about paying).
    Ask a lawyer to read them before you sell anything.
+
+---
+
+## Part 7 (version 0.8.0). Email, analytics, Cloudflare, uptime
+
+Everything in this part is **optional and OFF until you set the variables**. The site works the same without them.
+Add variables on Render: your service, tab **Environment**. After you save, Render restarts the site.
+
+### 7.1 Email: confirm email and "Forgot password" (Resend)
+1. Make an account on https://resend.com (free plan).
+2. Resend, left menu **API Keys**, **Create API Key**, permission "Sending access". Copy the key (starts with `re_`).
+3. On Render add `RESEND_API_KEY` = that key.
+4. Test first with the default sender `onboarding@resend.dev`: Resend only lets it send to the email you used to sign up to Resend. So register on your site with **that** email.
+5. For all users you need your own domain: Resend, **Domains**, add it and copy the DNS records into Cloudflare (7.3). Then add `EMAIL_FROM` = `Nexuz <hello@yourdomain.uz>`.
+6. What changes when email is ON: new accounts must confirm their email (they can still use the tools, but **cannot pay for Premium until confirmed**); the login page gets a working "Forgot your password?"; after a password reset the account is signed out on all devices. Old accounts count as confirmed.
+
+### 7.2 Analytics (PostHog, no cookies)
+1. Make an account on https://posthog.com, choose the **EU** cloud (or US) and create a project.
+2. Copy the **Project API key** (starts with `phc_`). On Render add `POSTHOG_KEY` = that key. If you chose the US cloud also set `POSTHOG_HOST` = `https://us.i.posthog.com`.
+3. What it counts: page views, and the **name** of the tool that was used (`tool_done`), and sign-ups. Never files, texts or file names. It sets no cookie and respects "Do Not Track". The Privacy page already says this.
+
+### 7.3 Your own domain and Cloudflare
+1. Buy a domain (for example a `.uz` one from a local registrar, or any other).
+2. Make a free account on https://cloudflare.com, **Add a domain**, and at the registrar change the name servers to the two that Cloudflare shows.
+3. Render, your service, **Settings, Custom Domains**, add `www.yourdomain.uz` (and the bare domain). Render shows a CNAME target.
+4. Cloudflare, **DNS**: add the CNAME record that Render asked for. For the first test set the cloud to "DNS only" (grey), wait until Render says "verified", then switch it to "Proxied" (orange).
+5. Cloudflare, **SSL/TLS**: set the mode to **Full (strict)**.
+6. On Render change `SITE_URL` to `https://www.yourdomain.uz` (canonical links, sitemap and the email links use it).
+7. Search Console: add the new address and send the new sitemap.
+
+### 7.4 Keep Render awake (free, takes 3 minutes)
+Render free sleeps after about 15 minutes. Make an account on https://uptimerobot.com, **Add New Monitor**, type HTTP(s), URL `https://YOUR-SITE/health`, interval 5 minutes.
+
+### 7.5 New safety rules
+* The site now sends safety headers and a Content-Security-Policy. If you ever add a new script from another website, it will be blocked until you allow it in `app/security.py`.
+* `MAX_BUSY` (default 3): at most this many PDF requests work at the same moment; the next ones get "server is busy" instead of crashing the site.
+* GitHub now runs all tests on every push (tab **Actions** in your repository).

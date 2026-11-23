@@ -1,4 +1,10 @@
-# NEXUZ: HANDOFF DOCUMENT (state after Step 6)
+# NEXUZ: HANDOFF DOCUMENT (state after Step 6; Step 7 is summarised in the box below)
+
+> **Step 7 (v0.8.0), added after this document was written.** Optional features, all OFF until env vars are set (see HOW_TO_UPDATE.md, Part 7):
+> email with Resend (`app/services/mailer.py`, confirm email + forgot/reset password in `routers/auth.py`, new `email_tokens` table and
+> `users.email_verified` column added by `db.MIGRATIONS`), PostHog analytics (`static/js/analytics.js`), Content-Security-Policy and safety headers
+> (`app/security.py`, inline scripts need `nonce="{{ csp_nonce }}"`), a busy gate for PDF requests (`limits.busy_slot`, `MAX_BUSY`),
+> GitHub Actions tests (`.github/workflows/tests.yml`). With email ON, unconfirmed accounts cannot start a payment.
 
 Give this whole file to the new Claude chat as your FIRST message, and also upload the project zip
 (or the repo files), because Claude cannot open GitHub links.

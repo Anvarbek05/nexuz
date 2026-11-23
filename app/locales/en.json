@@ -131,7 +131,25 @@
   "uz_file_reading": "Reading the file…",
   "uz_file_done": "Done: {chars} characters from “{name}”.",
   "theme_to_dark": "Switch to dark theme",
-  "theme_to_light": "Switch to light theme"
+  "theme_to_light": "Switch to light theme",
+  "acc_forgot_link": "Forgot your password?",
+  "acc_forgot_title": "Reset your password",
+  "acc_forgot_desc": "Enter your email. If an account exists, we will send you a link to choose a new password.",
+  "acc_forgot_button": "Send the link",
+  "acc_forgot_sent": "If an account with this email exists, we sent a link. Check your inbox and spam folder.",
+  "acc_reset_title": "Choose a new password",
+  "acc_reset_desc": "Enter a new password for your account.",
+  "acc_reset_button": "Save the password",
+  "acc_reset_done": "Your password was changed. You can sign in now.",
+  "acc_new_password": "New password",
+  "acc_back_login": "Back to sign in",
+  "acc_verify_title": "Confirming your email",
+  "acc_verify_desc": "One moment, please.",
+  "acc_verify_done": "Your email is confirmed. Thank you!",
+  "acc_verify_go": "Go to my account",
+  "acc_unverified": "Your email is not confirmed yet. Open the link we sent you (check the spam folder too).",
+  "acc_resend": "Send the link again",
+  "acc_resend_sent": "The link was sent. Check your inbox."
  },
  "tools": {
   "merge": {
@@ -363,7 +381,11 @@
   "accounts_unavailable": "Creating accounts is not available yet. Please try again later.",
   "uz_file_type": "Please upload a PDF or a TXT file.",
   "pdf_no_text": "{name} has no text to read. It looks like a scanned PDF (only pictures). Scanned PDFs are not supported yet.",
-  "uz_text_too_long": "The file has too much text. The limit is {max} characters."
+  "uz_text_too_long": "The file has too much text. The limit is {max} characters.",
+  "email_unavailable": "Sending email is not set up yet. Please try again later.",
+  "token_invalid": "This link is wrong or has expired. Please ask for a new one.",
+  "server_busy": "The server is busy right now. Please try again in a minute.",
+  "email_not_verified": "Please confirm your email first. We sent you a link; you can send it again on your account page."
  },
  "pricing": {
   "title": "Plans and limits",
@@ -435,7 +457,7 @@
     {
      "h": "Account data",
      "p": [
-      "If you create an account, we store your email address, a one-way hash of your password (we cannot read your password), the date you registered, your plan, and the sign-in sessions of your devices."
+      "If you create an account, we store your email address, a one-way hash of your password (we cannot read your password), the date you registered, your plan, and the sign-in sessions of your devices. We send you email only to confirm your address and to reset your password, using the service Resend."
      ]
     },
     {
@@ -447,7 +469,7 @@
     {
      "h": "Cookies and fonts",
      "p": [
-      "Nexuz sets one cookie, named nexuz_session, only after you sign in. It keeps you signed in and is not used for advertising or tracking. We do not use analytics or advertising cookies.",
+      "Nexuz sets one cookie, named nexuz_session, only after you sign in. It keeps you signed in and is not used for advertising or tracking. Analytics, when it is switched on, works without cookies (PostHog): it counts page views and which tool was used, never your files or texts. We do not use advertising cookies.",
       "Pages load fonts from Google Fonts, so your browser contacts Google servers, which receive your IP address.",
       "Your browser also remembers your light or dark theme choice on your device (local storage). It is never sent to us."
      ]
@@ -538,5 +560,11 @@
    "terms_limits": "Daily limits and file sizes depend on your plan and are shown on the Pricing page. We may change them. Premium is a prepaid pass for a fixed number of days, paid through Click or Payme. It does not renew automatically, and its price is shown on the Pricing page before you pay. We never see your card number: the payment provider handles it. If a payment goes wrong, write to us by email and we will look into it and, where appropriate, refund it.",
    "privacy_extra": "If you buy Premium, we keep a record of the order (amount, date, payment provider and payment number) to show your plan and for accounting. We never receive your card number. Order records may be kept after you delete your account, without your email address."
   }
+ },
+ "emails": {
+  "verify_subject": "Confirm your email for Nexuz",
+  "verify_text": "Hello!\n\nPlease confirm your email address by opening this link:\n{link}\n\nThe link works for {hours} hours. If you did not create a Nexuz account, just ignore this email.",
+  "reset_subject": "Reset your Nexuz password",
+  "reset_text": "Hello!\n\nTo choose a new Nexuz password, open this link:\n{link}\n\nThe link works for {minutes} minutes and can be used once. If you did not ask for it, ignore this email: your password stays the same."
  }
 }

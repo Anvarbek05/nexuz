@@ -80,8 +80,10 @@ def create_user(email: str, password: str) -> dict:
         raise ApiError(409, "email_taken")
     user_id = str(uuid.uuid4())
     try:
-        db.execute("INSERT INTO users (id, email, password_hash, premium_until, created_at) VALUES (?, ?, ?, ?, ?)",
-                   (user_id, email, hash_password(password), None, iso(now())))
+        # When email is set up, a new account must confirm its address; otherwise it is confirmed from the start.
+        db.execute("INSERT INTO users (id, email, password_hash, premium_until, created_at, email_verified) "
+                   "VALUES (?, ?, ?, ?, ?, ?)",
+                   (user_id, email, hash_password(password), None, iso(now()), 0 if config.email_enabled() else 1))
     except Exception:
         # Two people registering the same email at the same moment: the UNIQUE rule of the database stops one.
         if get_user_by_email(email):
@@ -102,6 +104,7 @@ def authenticate(email: str, password: str) -> dict:
 
 def delete_user(user: dict) -> None:
     db.execute("DELETE FROM sessions WHERE user_id = ?", (user["id"],))
+    db.execute("DELETE FROM email_tokens WHERE user_id = ?", (user["id"],))
     db.execute("DELETE FROM usage WHERE subject = ?", (user_subject(user),))
     db.execute("DELETE FROM users WHERE id = ?", (user["id"],))
 
@@ -173,3 +176,48 @@ def set_premium(email: str, days: int) -> dict:
         start = max(now(), datetime.fromisoformat(user["premium_until"])) if is_premium(user) else now()
         db.execute("UPDATE users SET premium_until = ? WHERE id = ?", (iso(start + timedelta(days=days)), user["id"]))
     return db.query_one("SELECT * FROM users WHERE id = ?", (user["id"],))
+
+
+# ---------------------------------------------------------------- email links: confirm email, reset password
+def is_verified(user: dict | None) -> bool:
+    return bool(user) and bool(user.get("email_verified", 1))
+
+
+def create_email_token(user_id: str, purpose: str, ttl: timedelta) -> str:
+    """A new one-time token. An older unused token for the same purpose stops working."""
+    token = secrets.token_urlsafe(32)
+    db.execute("DELETE FROM email_tokens WHERE user_id = ? AND purpose = ?", (user_id, purpose))
+    db.execute("INSERT INTO email_tokens (token_hash, user_id, purpose, expires_at) VALUES (?, ?, ?, ?)",
+               (_token_hash(token), user_id, purpose, iso(now() + ttl)))
+    return token
+
+
+def use_email_token(token: str | None, purpose: str) -> str | None:
+    """Return the user id if the token is right, not expired and not used yet. The token is used up at once."""
+    if not token or not isinstance(token, str) or len(token) > 200:
+        return None
+    row = db.query_one("SELECT user_id, expires_at FROM email_tokens WHERE token_hash = ? AND purpose = ?",
+                       (_token_hash(token), purpose))
+    if row is None:
+        return None
+    # DELETE first: if two requests use the same token at the same moment, only one of them gets rowcount 1.
+    if db.execute("DELETE FROM email_tokens WHERE token_hash = ?", (_token_hash(token),)) != 1:
+        return None
+    if row["expires_at"] <= iso(now()):
+        return None
+    return row["user_id"]
+
+
+def mark_verified(user_id: str) -> None:
+    db.execute("UPDATE users SET email_verified = 1 WHERE id = ?", (user_id,))
+
+
+def change_password(user_id: str, password: str) -> None:
+    """Save a new password and sign the account out everywhere (someone else may have had the old one)."""
+    check_password(password)
+    db.execute("UPDATE users SET password_hash = ? WHERE id = ?", (hash_password(password), user_id))
+    db.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
+
+
+def get_user(user_id: str) -> dict | None:
+    return db.query_one("SELECT * FROM users WHERE id = ?", (user_id,))

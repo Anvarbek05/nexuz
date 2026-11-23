@@ -43,6 +43,42 @@ class SpeedLimit:
 speed = SpeedLimit()
 
 
+# ---------------------------------------------------------------- busy gate (memory)
+class BusyGate:
+    """Render free has 512 MB of memory and every PDF request holds its whole file in memory. At most
+    config.MAX_BUSY requests may work at the same moment; the others get a friendly 503 instead of crashing the server."""
+
+    def __init__(self):
+        self._active = 0
+        self._lock = threading.Lock()
+
+    def enter(self) -> None:
+        with self._lock:
+            if self._active >= config.MAX_BUSY:
+                raise ApiError(503, "server_busy")
+            self._active += 1
+
+    def leave(self) -> None:
+        with self._lock:
+            self._active = max(0, self._active - 1)
+
+    @property
+    def active(self) -> int:
+        return self._active
+
+
+busy = BusyGate()
+
+
+def busy_slot():
+    """FastAPI dependency: holds one place for the whole request."""
+    busy.enter()
+    try:
+        yield
+    finally:
+        busy.leave()
+
+
 # ---------------------------------------------------------------- daily limit (database)
 def today() -> str:
     return (accounts.now() + timedelta(hours=config.DAY_UTC_OFFSET_HOURS)).date().isoformat()
