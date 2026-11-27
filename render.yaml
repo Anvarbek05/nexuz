@@ -3,7 +3,9 @@ services:
     name: nexuz
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
+    # The C program (c/) writes the Word, Excel and PowerPoint files. If the C build fails, the site still starts
+    # and only those three tools are switched off.
+    buildCommand: pip install -r requirements.txt && (mkdir -p bin && cc -O2 -std=c99 -D_POSIX_C_SOURCE=200809L -o bin/nexoffice c/*.c || echo "C build skipped")
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:

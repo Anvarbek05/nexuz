@@ -2,7 +2,7 @@
 
 Free online PDF tools. Python (FastAPI + PyMuPDF) backend, plain HTML/CSS/JS frontend. Files are processed in memory and never stored.
 
-**Version 0.8.0** | Live: https://nexuz-vtcb.onrender.com
+**Version 0.9.0** | Live: https://nexuz-vtcb.onrender.com
 
 ## Languages and addresses
 Three interface languages: Uzbek (`/uz/`), Russian (`/ru/`), English (`/en/`). `/` redirects by the browser language.
@@ -16,6 +16,9 @@ Each page has its own title, description, canonical link, hreflang links and str
 | Extract pages | `extract-pdf-pages` | `POST /api/split` | `pages` like `1-3,5` |
 | Rotate PDF | `rotate-pdf` | `POST /api/rotate` | `angle` 90 / 180 / 270 |
 | Compress PDF | `compress-pdf` | `POST /api/compress` | `level` low / medium / high |
+| PDF to Word | `pdf-to-word` | `POST /api/pdf2word` | text and headings, `.docx`, made by the C program in `c/` (max 300 pages) |
+| PDF to Excel | `pdf-to-excel` | `POST /api/pdf2excel` | tables, one sheet per page, `.xlsx` (max 60 pages) |
+| PDF to PowerPoint | `pdf-to-powerpoint` | `POST /api/pdf2pptx` | text, one or more slides per page, `.pptx` (max 150 pages) |
 | PDF to images | `pdf-to-images` | `POST /api/pdf2img` | `fmt` png / jpg (max 50 pages, ZIP) |
 | Images to PDF | `images-to-pdf` | `POST /api/img2pdf` | JPG/PNG files in order |
 | Add watermark | `watermark-pdf` | `POST /api/watermark` | `text` (Latin letters only for now) |

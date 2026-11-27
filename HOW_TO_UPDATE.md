@@ -157,3 +157,36 @@ Render free sleeps after about 15 minutes. Make an account on https://uptimerobo
 * The site now sends safety headers and a Content-Security-Policy. If you ever add a new script from another website, it will be blocked until you allow it in `app/security.py`.
 * `MAX_BUSY` (default 3): at most this many PDF requests work at the same moment; the next ones get "server is busy" instead of crashing the site.
 * GitHub now runs all tests on every push (tab **Actions** in your repository).
+
+---
+
+## Part 8 (version 0.9.0). PDF to Word, Excel and PowerPoint (written in C)
+
+Three new tools: `pdf-to-word`, `pdf-to-excel`, `pdf-to-powerpoint`. The PDF is read by PyMuPDF (text, headings, tables) and the
+new file is written by the **C program in `c/`** (see `c/README.md`).
+
+What is kept: the text in reading order, headings (guessed from bigger letters), tables (Excel). What is not kept: pictures, colours,
+exact layout. A scanned PDF has no text, so the tools tell the visitor that.
+
+### 8.1 On your computer
+The tools need the compiled program. Without it they answer "not available" and everything else works.
+1. Install a C compiler on Windows: MSYS2 / MinGW-w64 (`gcc --version` must work in PowerShell), or use WSL.
+2. In PowerShell, in the project folder:
+   ```powershell
+   mkdir bin -Force
+   gcc -O2 -std=gnu99 -o bin\nexoffice.exe c\main.c c\buf.c c\xml.c c\deflate.c c\zip.c c\docx.c c\xlsx.c c\pptx.c
+   ```
+3. `pytest` now also runs the C tests (without a compiler they are skipped, not failed).
+
+### 8.2 On Render
+`render.yaml` now builds the C program in the build step. **If you typed the Build Command in the Render dashboard** (Settings, Build Command),
+replace it with:
+```
+pip install -r requirements.txt && (mkdir -p bin && cc -O2 -std=c99 -D_POSIX_C_SOURCE=200809L -o bin/nexoffice c/*.c || echo "C build skipped")
+```
+After the deploy open `/en/pdf-to-word` and convert a PDF. If it says "not available", open the deploy log and look for the line
+`C build skipped`: the C compiler was missing or failed there. The rest of the site is not affected.
+
+### 8.3 Limits
+Word 300 pages, PowerPoint 150 pages, Excel 60 pages (finding tables is slow). The C program stops at 16 MB of text and 40 seconds,
+and uses at most 1 GB of memory. These tools share the daily operation count and the "server is busy" gate with the PDF tools.

@@ -149,7 +149,8 @@
   "acc_verify_go": "Go to my account",
   "acc_unverified": "Your email is not confirmed yet. Open the link we sent you (check the spam folder too).",
   "acc_resend": "Send the link again",
-  "acc_resend_sent": "The link was sent. Check your inbox."
+  "acc_resend_sent": "The link was sent. Check your inbox.",
+  "office_page": "Page {n}"
  },
  "tools": {
   "merge": {
@@ -325,6 +326,48 @@
     "Click “Unlock PDF” and download the file without a password."
    ]
   },
+  "pdf2word": {
+   "name": "PDF to Word",
+   "desc": "Turn the text of a PDF into an editable Word file (.docx). Pictures and the exact layout are not kept.",
+   "seo_title": "Convert PDF to Word online",
+   "seo_desc": "Convert the text of a PDF to an editable Word document. Free, fast and private. Works with PDFs that contain text.",
+   "button": "Convert to Word",
+   "need": "Add a PDF file.",
+   "options": {},
+   "steps": [
+    "Add your PDF file.",
+    "Click “Convert to Word”.",
+    "Download the .docx file and edit it in Word."
+   ]
+  },
+  "pdf2excel": {
+   "name": "PDF to Excel",
+   "desc": "Find the tables in a PDF and save them in an Excel file (.xlsx), one sheet for every page that has tables.",
+   "seo_title": "Convert PDF tables to Excel online",
+   "seo_desc": "Extract the tables of a PDF into an Excel spreadsheet. Free, fast and private. Works with PDFs that contain text.",
+   "button": "Convert to Excel",
+   "need": "Add a PDF file.",
+   "options": {},
+   "steps": [
+    "Add your PDF file.",
+    "Click “Convert to Excel”.",
+    "Download the .xlsx file and open it in Excel."
+   ]
+  },
+  "pdf2pptx": {
+   "name": "PDF to PowerPoint",
+   "desc": "Turn the text of every PDF page into PowerPoint slides (.pptx). Pictures and the exact layout are not kept.",
+   "seo_title": "Convert PDF to PowerPoint online",
+   "seo_desc": "Convert the text of a PDF to editable PowerPoint slides. Free, fast and private. Works with PDFs that contain text.",
+   "button": "Convert to PowerPoint",
+   "need": "Add a PDF file.",
+   "options": {},
+   "steps": [
+    "Add your PDF file.",
+    "Click “Convert to PowerPoint”.",
+    "Download the .pptx file and open it in PowerPoint."
+   ]
+  },
   "uzbek": {
    "name": "Uzbek alphabet converter",
    "desc": "Convert text between Cyrillic, the current Latin and the new Ö Ğ Ş Ç alphabet.",
@@ -385,7 +428,12 @@
   "email_unavailable": "Sending email is not set up yet. Please try again later.",
   "token_invalid": "This link is wrong or has expired. Please ask for a new one.",
   "server_busy": "The server is busy right now. Please try again in a minute.",
-  "email_not_verified": "Please confirm your email first. We sent you a link; you can send it again on your account page."
+  "email_not_verified": "Please confirm your email first. We sent you a link; you can send it again on your account page.",
+  "office_unavailable": "This converter is not available right now. Please try again later.",
+  "office_failed": "The conversion did not work. Please try another file.",
+  "office_too_big": "The text in this PDF is too large to convert.",
+  "pdf_no_tables": "No tables were found in this PDF.",
+  "office_no_text": "This PDF has no text to convert. It may be a scan (pictures of pages)."
  },
  "pricing": {
   "title": "Plans and limits",

@@ -149,7 +149,8 @@
   "acc_verify_go": "Akkauntimga oʻtish",
   "acc_unverified": "Pochtangiz hali tasdiqlanmagan. Biz yuborgan havolani oching (spam papkasini ham tekshiring).",
   "acc_resend": "Havolani qayta yuborish",
-  "acc_resend_sent": "Havola yuborildi. Pochtangizni tekshiring."
+  "acc_resend_sent": "Havola yuborildi. Pochtangizni tekshiring.",
+  "office_page": "{n}-sahifa"
  },
  "tools": {
   "merge": {
@@ -325,6 +326,48 @@
     "“Parolni olib tashlash” tugmasini bosing va parolsiz faylni yuklab oling."
    ]
   },
+  "pdf2word": {
+   "name": "PDF dan Word ga",
+   "desc": "PDF dagi matnni tahrirlanadigan Word fayliga (.docx) aylantiring. Rasmlar va aniq joylashuv saqlanmaydi.",
+   "seo_title": "PDF ni Word ga onlayn aylantirish",
+   "seo_desc": "PDF dagi matnni tahrirlanadigan Word hujjatiga aylantiring. Bepul, tez va maxfiy. Matnli PDF fayllar bilan ishlaydi.",
+   "button": "Word ga aylantirish",
+   "need": "PDF fayl qoʻshing.",
+   "options": {},
+   "steps": [
+    "PDF faylingizni qoʻshing.",
+    "“Word ga aylantirish” tugmasini bosing.",
+    ".docx faylni yuklab oling va Word da tahrirlang."
+   ]
+  },
+  "pdf2excel": {
+   "name": "PDF dan Excel ga",
+   "desc": "PDF dagi jadvallarni topib, Excel fayliga (.xlsx) saqlang: jadvali bor har bir sahifa uchun alohida varaq.",
+   "seo_title": "PDF jadvallarini Excel ga onlayn aylantirish",
+   "seo_desc": "PDF dagi jadvallarni Excel elektron jadvaliga chiqaring. Bepul, tez va maxfiy. Matnli PDF fayllar bilan ishlaydi.",
+   "button": "Excel ga aylantirish",
+   "need": "PDF fayl qoʻshing.",
+   "options": {},
+   "steps": [
+    "PDF faylingizni qoʻshing.",
+    "“Excel ga aylantirish” tugmasini bosing.",
+    ".xlsx faylni yuklab oling va Excel da oching."
+   ]
+  },
+  "pdf2pptx": {
+   "name": "PDF dan PowerPoint ga",
+   "desc": "PDF ning har bir sahifasidagi matnni PowerPoint slaydlariga (.pptx) aylantiring. Rasmlar va aniq joylashuv saqlanmaydi.",
+   "seo_title": "PDF ni PowerPoint ga onlayn aylantirish",
+   "seo_desc": "PDF dagi matnni tahrirlanadigan PowerPoint slaydlariga aylantiring. Bepul, tez va maxfiy. Matnli PDF fayllar bilan ishlaydi.",
+   "button": "PowerPoint ga aylantirish",
+   "need": "PDF fayl qoʻshing.",
+   "options": {},
+   "steps": [
+    "PDF faylingizni qoʻshing.",
+    "“PowerPoint ga aylantirish” tugmasini bosing.",
+    ".pptx faylni yuklab oling va PowerPoint da oching."
+   ]
+  },
   "uzbek": {
    "name": "Oʻzbek alifbosi konvertori",
    "desc": "Matnni kirill, joriy lotin va yangi Ö Ğ Ş Ç alifbosi oʻrtasida konvertatsiya qiling.",
@@ -385,7 +428,12 @@
   "email_unavailable": "Xat yuborish hali sozlanmagan. Birozdan soʻng qayta urinib koʻring.",
   "token_invalid": "Havola notoʻgʻri yoki muddati tugagan. Iltimos, yangisini soʻrang.",
   "server_busy": "Server hozir band. Bir daqiqadan soʻng qayta urinib koʻring.",
-  "email_not_verified": "Avval pochtangizni tasdiqlang. Havolani yubordik; uni akkaunt sahifasida qayta yuborishingiz mumkin."
+  "email_not_verified": "Avval pochtangizni tasdiqlang. Havolani yubordik; uni akkaunt sahifasida qayta yuborishingiz mumkin.",
+  "office_unavailable": "Bu konvertor hozir mavjud emas. Birozdan soʻng qayta urinib koʻring.",
+  "office_failed": "Aylantirish amalga oshmadi. Boshqa fayl bilan urinib koʻring.",
+  "office_too_big": "Bu PDF dagi matn aylantirish uchun juda katta.",
+  "pdf_no_tables": "Bu PDF da jadval topilmadi.",
+  "office_no_text": "Bu PDF da aylantiriladigan matn yoʻq. U skaner qilingan boʻlishi mumkin (sahifa rasmlari)."
  },
  "pricing": {
   "title": "Tariflar va cheklovlar",

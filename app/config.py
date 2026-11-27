@@ -6,7 +6,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
 
 APP_NAME = "Nexuz"
-APP_VERSION = "0.8.0"
+APP_VERSION = "0.9.0"
 
 # Public address of the site. Used in canonical links, sitemap.xml and social previews.
 # When you buy a domain, set the SITE_URL environment variable on Render.

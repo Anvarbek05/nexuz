@@ -10,7 +10,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from app.config import APP_NAME, APP_VERSION, STATIC_DIR
 from app.errors import ApiError, pick_language, translate
 from app import security
-from app.routers import admin, auth, pages, payments, pdf, uzbek
+from app.routers import admin, auth, office, pages, payments, pdf, uzbek
 from app.services.pdf_tools import PdfToolError
 
 app = FastAPI(title=APP_NAME, version=APP_VERSION)
@@ -60,6 +60,7 @@ def health():
 
 
 app.include_router(pdf.router)
+app.include_router(office.router)
 app.include_router(uzbek.router)
 app.include_router(auth.router)
 app.include_router(admin.router)

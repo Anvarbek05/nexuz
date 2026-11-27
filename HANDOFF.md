@@ -5,6 +5,10 @@
 > `users.email_verified` column added by `db.MIGRATIONS`), PostHog analytics (`static/js/analytics.js`), Content-Security-Policy and safety headers
 > (`app/security.py`, inline scripts need `nonce="{{ csp_nonce }}"`), a busy gate for PDF requests (`limits.busy_slot`, `MAX_BUSY`),
 > GitHub Actions tests (`.github/workflows/tests.yml`). With email ON, unconfirmed accounts cannot start a payment.
+>
+> **Step 8 (v0.9.0).** PDF to Word/Excel/PowerPoint. A C program in `c/` (zip + deflate + XML written from scratch) builds the files; Python runs it
+> as a subprocess (`app/services/office.py`), `app/services/pdf_office.py` extracts text/tables with PyMuPDF, routes in `app/routers/office.py`.
+> The binary is `bin/nexoffice` (not in git, built by `render.yaml`); without it the three tools answer 503 `office_unavailable`. See `c/README.md`.
 
 Give this whole file to the new Claude chat as your FIRST message, and also upload the project zip
 (or the repo files), because Claude cannot open GitHub links.

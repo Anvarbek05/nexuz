@@ -11,6 +11,9 @@ ICONS = {
     "image": '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/>',
     "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     "unlock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+    "doc": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    "table": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+    "slides": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M8 9h8M8 12h5"/>',
     "text": '<path d="M4 6h10M9 4v2M6 6c0 4 3 7 7 8M12 6c0 3-2 6-6 8M13 20l4-9 4 9M14.5 17h5"/>',
 }
 
@@ -44,6 +47,12 @@ TOOLS = [
     {"id": "img2pdf", "slug": "images-to-pdf", "group": "convert", "icon": "image",
      "api": {"endpoint": "/api/img2pdf", "accept": ".jpg,.jpeg,.png", "multiple": True, "min": 1,
              "out": "images.pdf", "options": []}},
+    {"id": "pdf2word", "slug": "pdf-to-word", "group": "convert", "icon": "doc",
+     "api": {**_PDF, "endpoint": "/api/pdf2word", "suffix": ".docx", "options": []}},
+    {"id": "pdf2excel", "slug": "pdf-to-excel", "group": "convert", "icon": "table",
+     "api": {**_PDF, "endpoint": "/api/pdf2excel", "suffix": ".xlsx", "options": []}},
+    {"id": "pdf2pptx", "slug": "pdf-to-powerpoint", "group": "convert", "icon": "slides",
+     "api": {**_PDF, "endpoint": "/api/pdf2pptx", "suffix": ".pptx", "options": []}},
     {"id": "uzbek", "slug": "uzbek-alphabet-converter", "group": "convert", "icon": "text", "kind": "text"},
     {"id": "watermark", "slug": "watermark-pdf", "group": "edit", "icon": "drop",
      "api": {**_PDF, "endpoint": "/api/watermark", "suffix": "-watermarked.pdf",
