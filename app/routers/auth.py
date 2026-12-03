@@ -56,7 +56,7 @@ def _send_link(user_id: str, email: str, lang: str, purpose: str) -> None:
 def public_user(user: dict | None) -> dict | None:
     if user is None:
         return None
-    return {"email": user["email"], "email_verified": accounts.is_verified(user), "plan": accounts.plan_of(user),
+    return {"email": user["email"], "email_verified": accounts.is_verified(user), "plan": accounts.plan_of(user), "role": "owner" if accounts.is_owner(user) else "user",
             "premium_until": user["premium_until"] if accounts.is_premium(user) else None}
 
 

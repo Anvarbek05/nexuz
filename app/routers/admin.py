@@ -24,6 +24,11 @@ class PremiumIn(BaseModel):
     days: int = Field(ge=0, le=3660)
 
 
+class OwnerIn(BaseModel):
+    email: str = Field(max_length=254)
+    enabled: bool = True
+
+
 def check_admin(request: Request) -> None:
     if not config.ADMIN_TOKEN:
         raise HTTPException(404)                      # switched off: the address looks like it does not exist
@@ -47,3 +52,11 @@ def which_ip(request: Request):
     check_admin(request)
     return {"client_ip": client_ip(request), "socket": request.client.host if request.client else None,
             "x_forwarded_for": request.headers.get("x-forwarded-for"), "proxy_hops": config.PROXY_HOPS}
+
+
+@router.post("/owner")
+def owner(request: Request, body: OwnerIn):
+    """Grant/revoke permanent Owner privileges with the existing admin secret."""
+    check_admin(request)
+    user = accounts.set_owner(body.email, body.enabled)
+    return {"email": user["email"], "role": user["role"], "email_verified": accounts.is_verified(user)}

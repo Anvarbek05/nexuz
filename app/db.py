@@ -18,7 +18,8 @@ SCHEMA = [
         password_hash TEXT NOT NULL,
         premium_until TEXT,
         created_at TEXT NOT NULL,
-        email_verified INTEGER NOT NULL DEFAULT 1
+        email_verified INTEGER NOT NULL DEFAULT 1,
+        role TEXT NOT NULL DEFAULT 'user'
     )""",
     """CREATE TABLE IF NOT EXISTS sessions (
         token_hash TEXT PRIMARY KEY,
@@ -65,6 +66,7 @@ SCHEMA = [
 MIGRATIONS = [
     # Old accounts were never asked to confirm their email, so they count as confirmed (DEFAULT 1).
     "ALTER TABLE users ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 1",
+    "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'",
 ]
 
 _ready: set[str] = set()
