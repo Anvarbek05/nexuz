@@ -162,7 +162,23 @@ def is_premium(user: dict | None) -> bool:
 def plan_of(user: dict | None) -> str:
     if user is None:
         return "guest"
-    return "premium" if is_premium(user) else "free"
+    return "premium" if is_owner(user) or is_premium(user) else "free"
+
+
+def is_owner(user: dict | None) -> bool:
+    """Owner has permanent unlimited daily operations, but retains safety limits."""
+    return bool(user) and user.get("role") == "owner" and is_verified(user)
+
+
+def set_owner(email: str, enabled: bool) -> dict:
+    """Admin-only service operation. Never grant ownership merely on registration."""
+    user = get_user_by_email(clean_email(email))
+    if user is None:
+        raise ApiError(404, "user_not_found")
+    if enabled and not is_verified(user):
+        raise ApiError(403, "forbidden")
+    db.execute("UPDATE users SET role = ? WHERE id = ?", ("owner" if enabled else "user", user["id"]))
+    return get_user(user["id"])
 
 
 def set_premium(email: str, days: int) -> dict:
